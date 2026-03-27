@@ -49,3 +49,22 @@ exports.calculateDiscount = (totalAmount, couponCode) => {
 exports.asyncHandler = (fn) => (req, res, next) => {
   Promise.resolve(fn(req, res, next)).catch(next);
 };
+
+// Format product response
+exports.formatProduct = (product) => {
+  return {
+    id: product._id,
+    name: product.name,
+    category: product.category,
+    price: product.price,
+    originalPrice: product.originalPrice,
+    discount: product.discount,
+    rating: product.rating,
+    reviews: product.reviews,
+    delivery: product.delivery,
+    tag: product.tag,
+    image: product.image,
+    stock: product.stock,
+    description: product.description || '',
+  };
+};
